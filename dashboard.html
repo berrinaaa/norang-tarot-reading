@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Norang Tarot Reading</title>
+    
+    <!-- Google Fonts untuk nuansa Victorian Gothic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome untuk Ikon Kontak Bulat -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pirata+One&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+
+    <!-- Menghubungkan ke file CSS -->
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <!-- Latar belakang FIXED (diam tidak ikut ter-scroll di HP & PC) -->
+    <div class="bg-fixed"></div>
+
+    <!-- Wadah Utama Konten -->
+    <div class="scroll-area">
+        <main class="container">
+        
+        <!-- Judul Utama -->
+        <header class="header-section">
+            <h1 class="brand-title">Norang</h1>
+            <p class="brand-subtitle">Norang Tarot Reading</p>
+        </header>
+
+        <!-- Pengenalan Singkat + Tombol Show More (Gaya Kertas Manuskrip Gothic) -->
+        <section class="intro-section">
+            <!-- Aksen sudut ornamen -->
+            <span class="corner top-left"></span>
+            <span class="corner top-right"></span>
+            <span class="corner bottom-left"></span>
+            <span class="corner bottom-right"></span>
+
+            <div class="parchment-inner">
+                <p class="intro-text">
+                    Selamat datang di ruang sunyi Norang Tarot Reading. Di sini, setiap lembar kartu menjadi cermin untuk membantu kamu memahami arah, meredakan keraguan, dan melihat kembali bayangan dari pertanyaan yang belum terjawab.
+                </p>
+                
+                <!-- Teks tambahan yang awalnya disembunyikan -->
+                <div id="moreText" class="more-text hidden">
+                    <div class="gothic-divider">✦</div>
+                    <p>
+                        Pembacaan dilakukan dengan pendekatan yang tenang, jujur, dan mendalam—berfokus pada refleksi diri serta energi yang sedang mengelilingimu saat ini. Silakan baca regulasi terlebih dahulu sebelum memilih sesi di daftar harga.
+                    </p>
+                </div>
+
+                <button id="toggleBtn" class="show-more-btn">Show More</button>
+            </div>
+        </section>
+
+        <!-- Dua Tombol Navigasi Beraksen Victorian -->
+        <nav class="nav-buttons">
+            <a href="regulasi.html" class="gothic-btn">
+                <span class="btn-text">Regulasi</span>
+            </a>
+            <a href="pricelist.html" class="gothic-btn">
+                <span class="btn-text">Price List</span>
+            </a>
+        </nav>
+
+        <!-- Ikon Kontak Bulat (Tanpa Teks) -->
+        <section class="social-contacts" aria-label="Kontak Media Sosial">
+            <!-- Ganti link href="#" dengan link asli kamu nanti -->
+            <a href="https://wa.me/6281234567890" target="_blank" class="circle-btn" aria-label="WhatsApp">
+                <i class="fa-brands fa-whatsapp"></i>
+            </a>
+            <a href="https://t.me/usernamekamu" target="_blank" class="circle-btn" aria-label="Telegram">
+                <i class="fa-brands fa-telegram"></i>
+            </a>
+            <a href="https://www.tiktok.com/@usernamekamu" target="_blank" class="circle-btn" aria-label="TikTok">
+                <i class="fa-brands fa-tiktok"></i>
+            </a>
+            <a href="https://twitter.com/usernamekamu" target="_blank" class="circle-btn" aria-label="Twitter">
+                <i class="fa-brands fa-x-twitter"></i>
+            </a>
+        </section>
+
+        <!-- Link ke Website Testimonial -->
+        <footer class="testimonial-section">
+            <!-- Ganti link href dengan alamat web testimonial kamu -->
+            <a href="https://link-website-testimonial-kamu.com" target="_blank" class="testimonial-link">
+                Read Testimonial <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            </a>
+        </footer>
+
+    </main>
+    </div>
+
+    <!-- Menghubungkan ke file JavaScript -->
+    <script src="dashboard.js"></script>
+</body>
+</html>

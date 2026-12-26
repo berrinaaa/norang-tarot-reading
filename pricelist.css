@@ -1,0 +1,609 @@
+/* Reset Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: #efeae1;
+    background-color: #090a0d;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    user-select: none;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Latar Belakang Scene 1 (Carousel) */
+.bg-fixed {
+    position: fixed;
+    inset: 0;
+    background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.8)), url('images/bg-pricelist.jpg');
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+}
+
+/* Tombol Kembali ke Dashboard */
+.back-nav {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 20;
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #d6c8b2;
+    text-decoration: none;
+    padding: 8px 14px;
+    border: 1px solid rgba(201, 185, 159, 0.35);
+    background: rgba(12, 13, 16, 0.65);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    transition: all 0.3s ease;
+}
+
+.back-nav:hover {
+    color: #fff;
+    border-color: #f0e6d2;
+}
+
+/* === SCENE 1: CAROUSEL 3D (UKURAN HP / DEFAULT) === */
+.carousel-scene {
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    transition: opacity 0.6s ease;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.page-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+    color: #f5f2eb;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9), 0 0 14px rgba(201, 185, 159, 0.4);
+}
+
+.page-subtitle {
+    font-family: 'Cinzel', serif;
+    font-size: 0.62rem;
+    letter-spacing: 1.5px;
+    color: #b8bcc2;
+    margin-top: 6px;
+}
+
+/* Panggung 3D versi HP */
+.carousel-stage {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+    height: 250px;
+    margin-top: 20px;
+    perspective: 750px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: pan-y;
+}
+
+.carousel-ring {
+    position: relative;
+    width: 118px;
+    height: 205px;
+    transform-style: preserve-3d;
+    transition: transform 0.85s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* Slot tiap kartu di lingkaran (jarak HP: 125px) */
+.tarot-slot {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-style: preserve-3d;
+    cursor: pointer;
+    transition: opacity 0.5s ease, filter 0.5s ease;
+}
+
+.tarot-slot[data-index="0"] { transform: rotateY(0deg) translateZ(125px); }
+.tarot-slot[data-index="1"] { transform: rotateY(90deg) translateZ(125px); }
+.tarot-slot[data-index="2"] { transform: rotateY(180deg) translateZ(125px); }
+.tarot-slot[data-index="3"] { transform: rotateY(270deg) translateZ(125px); }
+
+/* Efek gelap untuk kartu yang tidak di depan */
+.tarot-slot.is-back {
+    filter: brightness(0.45);
+    opacity: 0.72;
+}
+
+.tarot-slot.is-active {
+    filter: brightness(1.05);
+    opacity: 1;
+}
+
+/* Ukuran kartu versi HP */
+.tarot-card {
+    position: relative;
+    width: 118px;
+    height: 170px;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Animasi Flip & Zoom saat diklik (HP) */
+.tarot-slot.flipping .tarot-card {
+    transform: rotateY(360deg) scale(1.15);
+}
+
+.card-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 10px; /* Bisa diubah ke 0px jika tidak ingin sudut melengkung */
+    overflow: hidden;
+    backface-visibility: hidden;
+    border: none; /* Menghapus border */
+    box-shadow: none; /* Menghapus bayangan/glow di pinggir kartu */
+    background: transparent; /* Menghapus latar belakang kotak */
+}
+
+.card-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ganti ke 'contain' jika gambar aslinya terpotong */
+}
+
+.card-overlay {
+    display: none; /* Menyembunyikan efek gelap & simbol di atas gambar */
+}
+
+.card-symbol {
+    font-size: 2.3rem;
+    color: #d6c8b2;
+    text-shadow: 0 0 16px rgba(201, 185, 159, 0.65);
+}
+
+.card-back {
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: #c9b99f;
+}
+
+.back-ornament {
+    font-size: 1.8rem;
+}
+
+/* Tulisan Kategori di bawah kartu (HP) */
+.category-label {
+    margin-top: 10px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #f0e6d2;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+}
+
+/* Tombol Putar Kiri / Kanan */
+.carousel-controls {
+    display: flex;
+    gap: 28px;
+    margin-top: 18px;
+}
+
+.ctrl-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid rgba(201, 185, 159, 0.55);
+    background: rgba(14, 15, 19, 0.8);
+    color: #efeae1;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.ctrl-btn:hover {
+    background: rgba(201, 185, 159, 0.22);
+    border-color: #ffffff;
+    transform: scale(1.08);
+}
+
+/* === SCENE 2: DETAIL PRICE LIST (Latar Hitam Transparan + Blur Penuh) === */
+.detail-scene {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: rgba(5, 5, 8, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: opacity 0.45s ease;
+}
+
+.detail-scene.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.bg-detail {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    background-image: linear-gradient(
+        to bottom,
+        rgba(6, 6, 10, 0.72),
+        rgba(6, 6, 10, 0.9)
+    ), url('images/bg-detail.jpg');
+    background-size: cover;
+    background-position: center;
+    filter: blur(4px);
+    transform: scale(1.05);
+    z-index: -1;
+}
+
+.detail-content {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 36px 22px 60px;
+    text-align: center;
+}
+
+.close-detail-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+    padding: 8px 18px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #efeae1;
+    background: rgba(16, 16, 22, 0.75);
+    border: 1px solid rgba(201, 185, 159, 0.5);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.close-detail-btn:hover {
+    border-color: #fff;
+    background: rgba(201, 185, 159, 0.2);
+}
+
+.detail-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 2.3rem;
+    letter-spacing: 4px;
+    color: #f5f2eb;
+    text-shadow: 0 0 18px rgba(201, 185, 159, 0.45);
+}
+
+.detail-subtitle {
+    font-size: 1.05rem;
+    font-style: italic;
+    color: #c9b99f;
+    margin: 6px 0 28px;
+}
+
+.price-list-box {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.price-item {
+    padding: 18px 20px;
+    text-align: left;
+    background: linear-gradient(145deg, rgba(28, 26, 28, 0.9), rgba(12, 12, 16, 0.94));
+    border: 1px solid rgba(201, 185, 159, 0.4);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+}
+
+.price-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+}
+
+.price-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.95rem;
+    letter-spacing: 1.5px;
+    color: #f0e6d2;
+}
+
+.price-value {
+    font-family: 'Cinzel', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #d6c8b2;
+}
+
+.price-desc {
+    font-size: 0.98rem;
+    line-height: 1.5;
+    color: #d0d3d8;
+}
+
+/* === TOMBOL BOOK NOW === */
+.book-now-btn {
+    width: 100%;
+    margin-top: 26px;
+    padding: 15px 24px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #efeae1;
+    background: linear-gradient(90deg, rgba(20, 18, 22, 0.92) 0%, rgba(56, 48, 42, 0.92) 50%, rgba(20, 18, 22, 0.92) 100%);
+    border: 1px solid rgba(201, 185, 159, 0.7);
+    clip-path: polygon(14px 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0% 50%);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.75);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.book-now-btn:hover,
+.book-now-btn:active {
+    background: linear-gradient(90deg, rgba(35, 30, 32, 0.95) 0%, rgba(85, 72, 60, 0.95) 50%, rgba(35, 30, 32, 0.95) 100%);
+    border-color: #ffffff;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* === POPUP PILIHAN KONTAK === */
+.book-modal {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    z-index: 200; /* Di atas detail-scene */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(5, 5, 8, 0.78);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.book-modal.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.book-modal-box {
+    width: 100%;
+    max-width: 340px;
+    padding: 28px 22px 22px;
+    text-align: center;
+    background: linear-gradient(145deg, rgba(30, 28, 30, 0.95), rgba(12, 12, 16, 0.98));
+    border: 1px solid rgba(201, 185, 159, 0.55);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.85);
+}
+
+.modal-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 1.5rem;
+    letter-spacing: 3px;
+    color: #f5f2eb;
+    margin-bottom: 6px;
+}
+
+.modal-subtitle {
+    font-size: 0.95rem;
+    font-style: italic;
+    color: #c9b99f;
+    margin-bottom: 20px;
+}
+
+.modal-links {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.modal-contact-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 16px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #efeae1;
+    background: rgba(18, 18, 24, 0.85);
+    border: 1px solid rgba(201, 185, 159, 0.45);
+    transition: all 0.3s ease;
+}
+
+.modal-contact-btn:hover {
+    background: rgba(201, 185, 159, 0.2);
+    border-color: #ffffff;
+    color: #ffffff;
+}
+
+.modal-close-btn {
+    background: none;
+    border: none;
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #b8bcc2;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.modal-close-btn:hover {
+    color: #ffffff;
+}
+
+/* Membuat kotak harga bisa diklik & dipilih */
+.price-item {
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.price-item:hover {
+    border-color: rgba(201, 185, 159, 0.75);
+}
+
+/* Efek menyala saat paket sedang dipilih */
+.price-item.selected {
+    border-color: #f0e6d2;
+    background: linear-gradient(145deg, rgba(62, 52, 44, 0.92), rgba(22, 20, 26, 0.96));
+    box-shadow: 0 0 18px rgba(201, 185, 159, 0.3);
+}
+
+/* Info paket yang dipilih di dalam popup */
+.selected-preview {
+    font-size: 0.88rem;
+    color: #e5dfd5;
+    background: rgba(201, 185, 159, 0.1);
+    border: 1px dashed rgba(201, 185, 159, 0.4);
+    padding: 10px 12px;
+    margin-bottom: 16px;
+    font-style: italic;
+}
+
+/* === BAGIAN TESTIMONIAL DI BAWAH CAROUSEL === */
+.testimonial-section {
+    margin-top: 70px; /* Mengatur jarak dari tombol panah kiri/kanan */
+    text-align: center;
+}
+
+.testimonial-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #d6c8b2;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(201, 185, 159, 0.45);
+    padding-bottom: 4px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    transition: all 0.3s ease;
+}
+
+.testimonial-link i {
+    font-size: 0.7rem;
+}
+
+.testimonial-link:hover,
+.testimonial-link:active {
+    color: #ffffff;
+    border-bottom-color: #ffffff;
+}
+
+/* === UKURAN KHUSUS KOMPUTER / DESKTOP (Wajib paling bawah) === */
+@media (min-width: 768px) {
+    .page-header {
+        margin-bottom: 32px;
+    }
+
+    .page-title {
+        font-size: 2.6rem;
+        letter-spacing: 4px;
+    }
+
+    .page-subtitle {
+        font-size: 0.75rem;
+        letter-spacing: 2.5px;
+    }
+
+    .carousel-stage {
+        max-width: 560px;
+        height: 340px;
+        perspective: 1100px;
+    }
+
+    .carousel-ring {
+        width: 165px;
+        height: 270px;
+    }
+
+    .tarot-card {
+        width: 165px;
+        height: 235px;
+    }
+
+    .tarot-slot.flipping .tarot-card {
+        transform: rotateY(360deg) scale(1.22);
+    }
+
+    .tarot-slot[data-index="0"] { transform: rotateY(0deg) translateZ(240px); }
+    .tarot-slot[data-index="1"] { transform: rotateY(90deg) translateZ(240px); }
+    .tarot-slot[data-index="2"] { transform: rotateY(180deg) translateZ(240px); }
+    .tarot-slot[data-index="3"] { transform: rotateY(270deg) translateZ(240px); }
+
+    .card-symbol {
+        font-size: 3rem;
+    }
+
+    .card-back {
+        font-size: 0.85rem;
+    }
+
+    .back-ornament {
+        font-size: 2.2rem;
+    }
+
+    .category-label {
+        margin-top: 12px;
+        font-size: 0.92rem;
+        letter-spacing: 3px;
+    }
+
+    .testimonial-section {
+        margin-top: 36px;
+    }
+
+    .testimonial-link {
+        font-size: 0.85rem;
+    }
+}

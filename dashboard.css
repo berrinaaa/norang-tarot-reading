@@ -1,0 +1,360 @@
+/* Reset Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Latar Belakang Diam (Fixed) */
+.bg-fixed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-image: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.15) 0%,
+        rgba(0, 0, 0, 0.45) 55%,
+        rgba(0, 0, 0, 0.78) 100%
+    ), url('images/bg-dashboard.jpg');
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+    z-index: -1;
+}
+
+/* Ubah body agar tidak memunculkan scrollbar ganda */
+body {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: #e6e6e6;
+    background-color: #0b0c0e;
+    height: 100vh;
+    overflow: hidden; /* Mengunci layar utama */
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Wadah scroll khusus yang memudar di batas atas (di bawah bingkai oval) */
+/* Wadah scroll khusus — ubah angka 50vh ini untuk mengatur posisi tinggi/rendahnya */
+.scroll-area {
+    position: fixed;
+    top: 10vh; /* Sebelumnya 40vh — sekarang diturunkan agar pas di bawah bingkai oval */
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    
+    /* Efek memudar halus saat konten di-scroll ke atas */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 100%);
+}
+
+/* Wadah Utama Lurus di Tengah */
+.container {
+    width: 100%;
+    max-width: 440px;
+    margin: 0 auto;
+    padding: 15px 24px 80px; /* Jarak atas dibuat kecil karena sudah diatur oleh .scroll-area */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+/* Bagian Judul */
+.header-section {
+    margin-bottom: 18px;
+}
+
+.brand-title {
+    font-family: 'Cinzel Decorative', serif; /* Bisa diganti ke 'UnifrakturMaguntia' atau 'Pirata One' */
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: #f5f2eb;
+    text-shadow: 
+        0 3px 12px rgba(0, 0, 0, 0.95),
+        0 0 18px rgba(201, 185, 159, 0.45);
+    margin-bottom: 6px;
+}
+
+.brand-subtitle {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #b8bcc2;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+}
+
+/* Bagian Pengenalan & Show More (Gaya Kertas Perkamen / Manuskrip Gothic) */
+.intro-section {
+    position: relative;
+    width: 100%;
+    padding: 6px; /* Jarak untuk efek bingkai ganda */
+    margin-bottom: 30px;
+    background: linear-gradient(145deg, rgba(35, 32, 30, 0.88), rgba(14, 14, 18, 0.92));
+    border: 1px solid rgba(190, 175, 155, 0.45);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.75), inset 0 0 25px rgba(0, 0, 0, 0.6);
+}
+
+.parchment-inner {
+    position: relative;
+    border: 1px dashed rgba(190, 175, 155, 0.3);
+    padding: 22px 20px 18px;
+    background: radial-gradient(circle at center, rgba(45, 40, 38, 0.35) 0%, rgba(10, 10, 14, 0.2) 100%);
+}
+
+/* Aksen sudut di keempat ujung kotak kertas */
+.corner {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border: 2px solid #c9b99f;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.corner.top-left {
+    top: -2px;
+    left: -2px;
+    border-right: none;
+    border-bottom: none;
+}
+
+.corner.top-right {
+    top: -2px;
+    right: -2px;
+    border-left: none;
+    border-bottom: none;
+}
+
+.corner.bottom-left {
+    bottom: -2px;
+    left: -2px;
+    border-right: none;
+    border-top: none;
+}
+
+.corner.bottom-right {
+    bottom: -2px;
+    right: -2px;
+    border-left: none;
+    border-top: none;
+}
+
+.intro-text,
+.more-text p {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: #e5dfd5; /* Warna krem pucat ala kertas tua */
+    font-style: italic;
+}
+
+/* Garis pemisah berhias di dalam Show More */
+.gothic-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 14px 0;
+    color: #c9b99f;
+    font-size: 0.75rem;
+}
+
+.gothic-divider::before,
+.gothic-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201, 185, 159, 0.5), transparent);
+}
+
+.more-text {
+    transition: all 0.3s ease;
+}
+
+.hidden {
+    display: none;
+}
+
+.show-more-btn {
+    position: relative;
+    z-index: 5;
+    margin-top: 14px;
+    margin-top: 14px;
+    background: transparent;
+    border: 1px solid rgba(201, 185, 159, 0.4);
+    border-radius: 20px;
+    padding: 5px 18px;
+    color: #d6c8b2;
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.show-more-btn:hover,
+.show-more-btn:active {
+    background: rgba(201, 185, 159, 0.15);
+    border-color: #f0e6d2;
+    color: #ffffff;
+}
+
+/* Dua Tombol Navigasi (Atas - Bawah) Berbentuk Victorian Runcing */
+.nav-buttons {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 34px;
+}
+
+.gothic-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 15px 24px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.95rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #efeae1;
+    background: linear-gradient(90deg, rgba(14, 15, 18, 0.9) 0%, rgba(36, 35, 42, 0.85) 50%, rgba(14, 15, 18, 0.9) 100%);
+    border: 1px solid rgba(201, 185, 159, 0.55);
+    /* Bentuk ujung kiri & kanan meruncing seperti plakat gothic */
+    clip-path: polygon(14px 0%, calc(100% - 14px) 0%, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0% 50%);
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.7);
+    transition: all 0.3s ease;
+}
+
+/* Bingkai garis tipis di dalam tombol */
+.gothic-btn::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 1px solid rgba(201, 185, 159, 0.25);
+    clip-path: polygon(12px 0%, calc(100% - 12px) 0%, 100% 50%, calc(100% - 12px) 100%, 12px 100%, 0% 50%);
+    pointer-events: none;
+}
+
+.gothic-btn:hover,
+.gothic-btn:active {
+    background: linear-gradient(90deg, rgba(28, 26, 32, 0.95) 0%, rgba(65, 58, 52, 0.9) 50%, rgba(28, 26, 32, 0.95) 100%);
+    border-color: #f0e6d2;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+.gothic-btn:hover .btn-ornament {
+    color: #ffffff;
+    transform: rotate(45deg) scale(1.2);
+}
+
+/* Ikon Kontak Bulat */
+.social-contacts {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.circle-btn {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    font-size: 1.2rem;
+    color: #e0e3e8;
+    background: rgba(15, 16, 20, 0.78);
+    border: 1px solid rgba(195, 200, 210, 0.45);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+}
+
+.circle-btn:hover,
+.circle-btn:active {
+    background: rgba(220, 225, 235, 0.22);
+    border-color: #ffffff;
+    color: #ffffff;
+    transform: scale(1.08);
+}
+
+/* Bagian Testimonial */
+.testimonial-section {
+    margin-top: 4px;
+}
+
+.testimonial-link {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #d0d4da;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(208, 212, 218, 0.45);
+    padding-bottom: 4px;
+    transition: all 0.3s ease;
+}
+
+.testimonial-link i {
+    font-size: 0.75rem;
+    margin-left: 6px;
+}
+
+.testimonial-link:hover {
+    color: #ffffff;
+    border-bottom-color: #ffffff;
+}
+
+/* Wadah scroll khusus */
+/* Untuk HP (Default) — taruh di bawah */
+.scroll-area {
+    position: fixed;
+    top: 46vh;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 100%);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.scroll-area::-webkit-scrollbar {
+    display: none;
+}
+
+/* Untuk Chrome, Safari, Opera, dan Edge baru */
+.scroll-area::-webkit-scrollbar {
+    display: none;
+}
+
+/* Untuk Desktop — WAJIB taruh paling bawah di file style.css */
+@media (min-width: 768px) {
+    .scroll-area {
+        top: 53vh; /* Ganti angka ini sesuai posisi yang pas di komputer */
+    }
+    .container {
+        max-width: 480px;
+        padding-top: 36px;
+    }
+    .brand-title {
+        font-size: 3.8rem;
+    }
+}
