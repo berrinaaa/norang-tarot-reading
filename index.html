@@ -8,95 +8,340 @@
     <!-- Google Fonts untuk nuansa Victorian Gothic -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pirata+One&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
     
-    <!-- Font Awesome untuk Ikon Kontak Bulat -->
+    <!-- Font Awesome untuk Ikon -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Pirata+One&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
-
-    <!-- Menghubungkan ke file CSS -->
+    <!-- Menghubungkan ke 1 file CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- Latar belakang FIXED (diam tidak ikut ter-scroll di HP & PC) -->
-    <div class="bg-fixed"></div>
+    <!-- ==========================================
+         HALAMAN 1: DASHBOARD (Tanpa .scroll-area)
+         ========================================== -->
+    <div id="page-dashboard" class="page-view active">
+        <!-- Latar belakang FIXED (diam tidak ikut ter-scroll) -->
+        <div class="bg-fixed bg-dashboard"></div>
 
-    <!-- Wadah Utama Konten -->
-    <div class="scroll-area">
+        <!-- Konten langsung di-scroll mengikuti halaman penuh -->
         <main class="container">
-        
-        <!-- Judul Utama -->
-        <header class="header-section">
-            <h1 class="brand-title">Norang</h1>
-            <p class="brand-subtitle">Norang Tarot Reading</p>
-        </header>
+            
+            <!-- Judul Utama -->
+            <header class="header-section">
+                <h1 class="brand-title">Clementine</h1>
+                <p class="brand-subtitle">Norang Tarot, Lenormand, Birth Chart, Animal &amp; lost things reading</p>
+            </header>
 
-        <!-- Pengenalan Singkat + Tombol Show More (Gaya Kertas Manuskrip Gothic) -->
-        <section class="intro-section">
-            <!-- Aksen sudut ornamen -->
-            <span class="corner top-left"></span>
-            <span class="corner top-right"></span>
-            <span class="corner bottom-left"></span>
-            <span class="corner bottom-right"></span>
+            <!-- Pengenalan Singkat + Tombol Show More -->
+            <section class="intro-section">
+                <span class="corner top-left"></span>
+                <span class="corner top-right"></span>
+                <span class="corner bottom-left"></span>
+                <span class="corner bottom-right"></span>
 
-            <div class="parchment-inner">
-                <p class="intro-text">
-                    Selamat datang di ruang sunyi Norang Tarot Reading. Di sini, setiap lembar kartu menjadi cermin untuk membantu kamu memahami arah, meredakan keraguan, dan melihat kembali bayangan dari pertanyaan yang belum terjawab.
-                </p>
-                
-                <!-- Teks tambahan yang awalnya disembunyikan -->
-                <div id="moreText" class="more-text hidden">
-                    <div class="gothic-divider">✦</div>
-                    <p>
-                        Pembacaan dilakukan dengan pendekatan yang tenang, jujur, dan mendalam—berfokus pada refleksi diri serta energi yang sedang mengelilingimu saat ini. Silakan baca regulasi terlebih dahulu sebelum memilih sesi di daftar harga.
+                <div class="parchment-inner">
+                    <p class="intro-text">
+                        Selamat datang di ruang sunyi Norang Tarot Reading. Di sini, setiap lembar kartu menjadi cermin untuk membantu kamu memahami arah, meredakan keraguan, dan melihat kembali bayangan dari pertanyaan yang belum terjawab.
                     </p>
-                </div>
+                    
+                    <div id="moreText" class="more-text hidden">
+                        <div class="gothic-divider">✦</div>
+                        <p>
+                            Pembacaan dilakukan dengan pendekatan yang tenang, jujur, dan mendalam—berfokus pada refleksi diri serta energi yang sedang mengelilingimu saat ini. Silakan baca regulasi terlebih dahulu sebelum memilih sesi di daftar harga.
+                        </p>
+                    </div>
 
-                <button id="toggleBtn" class="show-more-btn">Show More</button>
+                    <button id="toggleBtn" class="show-more-btn">Show More</button>
+                </div>
+            </section>
+
+            <!-- Dua Tombol Navigasi -->
+            <nav class="nav-buttons">
+                <a href="#regulasi" data-target="page-regulasi" class="gothic-btn nav-switch">
+                    <span class="btn-text">Regulasi</span>
+                </a>
+                <a href="#pricelist" data-target="page-pricelist" class="gothic-btn nav-switch">
+                    <span class="btn-text">Price List</span>
+                </a>
+            </nav>
+
+            <!-- Ikon Kontak Bulat -->
+            <section class="social-contacts" aria-label="Kontak Media Sosial">
+                <a href="http://wa.me/+6281128700428" target="_blank" class="circle-btn" aria-label="WhatsApp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                </a>
+                <a href="https://t.me/mogarl" target="_blank" class="circle-btn" aria-label="Telegram">
+                    <i class="fa-brands fa-telegram"></i>
+                </a>
+                <a href="https://www.instagram.com/northewitch" target="_blank" class="circle-btn" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://x.com/takaraineii" target="_blank" class="circle-btn" aria-label="X">
+                    <i class="fa-brands fa-x-twitter"></i>
+                </a>
+            </section>
+
+            <!-- Link ke Website Testimonial -->
+            <footer class="testimonial-section">
+                <a href="https://link-website-testimonial-kamu.com" target="_blank" class="testimonial-link">
+                    Read Testimonial <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- ==========================================
+         HALAMAN 2: REGULASI (2 Kotak Terpisah)
+         ========================================== -->
+    <div id="page-regulasi" class="page-view">
+        <div class="bg-fixed bg-regulasi"></div>
+
+        <a href="#dashboard" data-target="page-dashboard" class="back-nav nav-switch">
+            <i class="fa-solid fa-chevron-left"></i> Dashboard
+        </a>
+
+        <main class="regulasi-wrapper">
+            <header class="page-header">
+                <h1 class="page-title">Regulasi</h1>
+                <p class="page-subtitle">Harap dibaca sebelum melakukan pemesanan sesi</p>
+            </header>
+
+            <!-- Wadah 2 Kotak Bertumpuk di Posisi Fixed yang Sama -->
+            <div class="parchment-stage">
+
+                <!-- KOTAK 1: CLEMENTINE GUIDE -->
+                <section class="parchment-box active-box" id="regBox1">
+                    <span class="corner top-left"></span>
+                    <span class="corner top-right"></span>
+                    <span class="corner bottom-left"></span>
+                    <span class="corner bottom-right"></span>
+
+                    <div class="parchment-scroll" id="scrollBox1">
+                        <div class="rule-group">
+                            <h2 class="rule-heading center-heading">♱ CLEMENTINE GUIDE.˖ ݁♬</h2>
+                            <p class="guide-sub">READ THIS BEFORE ORDER</p>
+
+                            <ul class="rule-list">
+                                <li>TAROT is for <span class="highlight-key">self reflection</span> untuk menenangkan hati, energy, mindset kamu untuk berfikir positif. Tarot is not things yang bisa kamu anggap semua hal akan 100% prediksinya benar jadi ambil untuk afirmasi positif saja.</li>
+                                <li>as a reader i <span class="highlight-key">do not USE AI</span>. if any of my reading feels like ai u can complain or ask detail again, therefore i never use ai in my reading.</li>
+                                <li>Aku menerima dan welcoming to all <span class="highlight-key">LGBTQ+🏳️‍🌈 community</span> since im the part of that too dan do not use my reading for:
+                                    <ul class="sub-rule-list">
+                                        <li>pregnancy &amp; death time predicted</li>
+                                        <li>health or legal things</li>
+                                        <li>politics</li>
+                                        <li>location or time</li>
+                                        <li>harming, stalking, illegal activity, and controlling people</li>
+                                        <li>rapist, zionist, or pedophile dni</li>
+                                    </ul>
+                                </li>
+                                <li>if you feel the situation need to explain boleh bngt little talk with me but if you feel like thats a privacy juga bisa. Please respect me as a reader do not say harsh words to me or clearchat message. Thing matters : <span class="highlight-key">say polite words</span> so semua hasil reading yang saya baca akan mendapatkan hasil yang kamu inginkan (tidak disarankan informasi palsu ataupun ketika dalam kondisi buruk).</li>
+                                <li>The way hasil reading bisa dibaca baik-baik, baik resonate ataupun engga. Kartu ga resonate bisa sekali terjadi, intinya ambil hal hal positif yang disampaikan, karena tarot memang narik energy dan kami membaca interpretasi each card dari hasil kartu yang muncul.</li>
+                            </ul>
+                        </div>
+
+                        <p class="scroll-hint-end">✦ Scroll ke bawah untuk lanjut ke Ketentuan Sesi ✦</p>
+                    </div>
+                </section>
+
+                <!-- KOTAK 2: SESSION REGULATIONS & PAYMENT -->
+                <section class="parchment-box" id="regBox2">
+                    <span class="corner top-left"></span>
+                    <span class="corner top-right"></span>
+                    <span class="corner bottom-left"></span>
+                    <span class="corner bottom-right"></span>
+
+                    <div class="parchment-scroll" id="scrollBox2">
+
+                        <div class="rule-group">
+                            <h2 class="rule-heading">I. Session Regulations</h2>
+                            <ul class="rule-list star-list">
+                                <li>All readings shall be conducted in accordance with the chronological order of submitted inquiries.</li>
+                                <li>The reader's operating hours are contingent upon personal availability and shall be duly announced across the respective platforms.</li>
+                                <li>Clients are kindly requested to articulate their inquiries with utmost clarity and specificity, allowing for a more precise and meaningful interpretation of the cards.</li>
+                                <li>Each reading entails an individual process of contemplation, interpretation, and preparation before its findings can be delivered.</li>
+                            </ul>
+
+                            <h3 class="rule-subheading">Estimated Delivery Period:</h3>
+                            <ul class="sub-rule-list standalone-sub">
+                                <li>General Reading: 3 hours – up to 24 hours.</li>
+                                <li>Deep &amp; Full Reading: 2–3 days.</li>
+                                <li>Semi-Interactive Reading: 3–6 days.</li>
+                                <li>Birth Chart &amp; Past Life Reading: 5–7 days.</li>
+                                <li>Animal &amp; Lost Item Reading: 1–4 days.</li>
+                            </ul>
+
+                            <p class="rule-note">Kindly acknowledge that the aforementioned timeframes serve merely as estimations and may be subject to unforeseen extensions, contingent upon the antrean inquiries and the reader's personal obligations.</p>
+                        </div>
+
+                        <div class="gothic-divider">✦</div>
+
+                        <div class="rule-group">
+                            <h2 class="rule-heading">II. Payment &amp; Confirmation</h2>
+                            <ul class="rule-list star-list">
+                                <li>Payments are graciously accepted through QRIS, bank transfers, ShopeePay, OVO, and GoPay. PayPal transactions are likewise accommodated for international clientele.</li>
+                                <li>Full payment is required in advance, prior to the commencement of any reading session. No interpretation shall proceed until the transaction has been duly verified.</li>
+                                <li>All completed transactions are deemed <span class="highlight-key">non-refundable</span> once the cards have been drawn or the reading session has formally commenced.</li>
+                                <li>Upon completing your payment, kindly submit the transaction receipt as verification, allowing your reservation to be duly acknowledged and your place in the queue secured.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+
+            <a href="#pricelist" data-target="page-pricelist" class="gothic-btn nav-switch">
+                <span class="btn-text">Lihat Price List</span>
+            </a>
+        </main>
+    </div>
+
+    <!-- ==========================================
+         HALAMAN 3: PRICE LIST
+         ========================================== -->
+    <div id="page-pricelist" class="page-view">
+        <div class="bg-fixed bg-pricelist"></div>
+
+        <a href="#dashboard" data-target="page-dashboard" class="back-nav nav-switch">
+            <i class="fa-solid fa-chevron-left"></i> Dashboard
+        </a>
+
+        <!-- SCENE 1: Carousel 4 Kartu Tarot Melingkar 3D -->
+        <main class="carousel-scene" id="carouselScene">
+            <header class="page-header">
+                <h1 class="page-title">Pilih Kategori</h1>
+                <p class="page-subtitle">Geser untuk memutar • Ketuk kartu untuk melihat harga</p>
+            </header>
+
+            <div class="carousel-stage">
+                <div class="carousel-stage">
+                <div class="carousel-ring" id="carouselRing">
+                    
+                    <!-- Kartu 1: Love -->
+                    <div class="tarot-slot" data-index="0" data-category="love">
+                        <div class="tarot-card">
+                            <div class="card-face card-front">
+                                <img src="images/card.png" alt="Kartu Tarot" onerror="this.style.display='none'">
+                            </div>
+                            <div class="card-face card-back">
+                                <img src="images/card.png" alt="Kartu Tarot" onerror="this.style.display='none'">
+                            </div>
+                        </div>
+                        <p class="category-label">Love</p>
+                    </div>
+
+                    <!-- Kartu 2: Career -->
+                    <div class="tarot-slot" data-index="1" data-category="career">
+                        <div class="tarot-card">
+                            <div class="card-face card-front">
+                                <img src="images/card.png" alt="Kartu Tarot" onerror="this.style.display='none'">
+                            </div>
+                            <div class="card-face card-back">
+                                <img src="images/card.png" alt="Kartu Tarot" onerror="this.style.display='none'">
+                            </div>
+                        </div>
+                        <p class="category-label">Karier</p>
+                    </div>
+
+                    <!-- Kartu 3: Spiritual -->
+                    <div class="tarot-slot" data-index="2" data-category="spiritual">
+                        <div class="tarot-card">
+                            <div class="card-face card-front">
+                                <img src="images/card.png" alt="Kartu Tarot" onerror="this.style.display='none'">
+                            </div>
+                            <div class="card-face card-back">
+                                <img src="images/card.png" alt="Kartu Tarot" onerror="this.style.display='none'">
+                            </div>
+                        </div>
+                        <p class="category-label">Spiritual</p>
+                    </div>
+
+                    <!-- Kartu 4: General -->
+                    <div class="tarot-slot" data-index="3" data-category="general">
+                        <div class="tarot-card">
+                            <div class="card-face card-front">
+                                <img src="images/card.png" alt="Kartu Tarot" onerror="this.style.display='none'">
+                            </div>
+                            <div class="card-face card-back">
+                                <img src="images/card.png" alt="Kartu Tarot" onerror="this.style.display='none'">
+                            </div>
+                        </div>
+                        <p class="category-label">General</p>
+                    </div>
+
+                </div>
+            </div>
+            </div>
+
+            <!-- Tombol Putar Kiri / Kanan -->
+            <div class="carousel-controls">
+                <button id="prevBtn" class="ctrl-btn" aria-label="Putar Kiri">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <button id="nextBtn" class="ctrl-btn" aria-label="Putar Kanan">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <!-- Link ke Website Testimonial -->
+            <div class="testimonial-section pricelist-testi">
+                <a href="https://link-website-testimonial-kamu.com" target="_blank" class="testimonial-link">
+                    Read Testimonial <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+        </main>
+
+        <!-- SCENE 2: Detail Price List per Kategori -->
+        <section class="detail-scene" id="detailScene">
+            <div class="bg-detail"></div>
+
+            <div class="detail-content">
+                <button id="closeDetailBtn" class="close-detail-btn">
+                    <i class="fa-solid fa-arrow-left"></i> Pilih Kartu Lain
+                </button>
+
+                <h2 id="detailTitle" class="detail-title">Love</h2>
+                <p id="detailSubtitle" class="detail-subtitle">Pilih paket yang kamu inginkan, lalu tekan Book Now</p>
+
+                <div id="priceContainer" class="price-list-box"></div>
+
+                <button id="bookNowBtn" class="book-now-btn">
+                    Book Now
+                </button>
             </div>
         </section>
 
-        <!-- Dua Tombol Navigasi Beraksen Victorian -->
-        <nav class="nav-buttons">
-            <a href="regulasi.html" class="gothic-btn">
-                <span class="btn-text">Regulasi</span>
-            </a>
-            <a href="pricelist.html" class="gothic-btn">
-                <span class="btn-text">Price List</span>
-            </a>
-        </nav>
+        <!-- POPUP PILIHAN KONTAK -->
+        <div id="bookModal" class="book-modal">
+            <div class="book-modal-box">
+                <h3 class="modal-title">Pilih Kontak</h3>
+                <p class="modal-subtitle">Hubungi kami melalui platform pilihanmu</p>
 
-        <!-- Ikon Kontak Bulat (Tanpa Teks) -->
-        <section class="social-contacts" aria-label="Kontak Media Sosial">
-            <!-- Ganti link href="#" dengan link asli kamu nanti -->
-            <a href="https://wa.me/6281234567890" target="_blank" class="circle-btn" aria-label="WhatsApp">
-                <i class="fa-brands fa-whatsapp"></i>
-            </a>
-            <a href="https://t.me/usernamekamu" target="_blank" class="circle-btn" aria-label="Telegram">
-                <i class="fa-brands fa-telegram"></i>
-            </a>
-            <a href="https://www.tiktok.com/@usernamekamu" target="_blank" class="circle-btn" aria-label="TikTok">
-                <i class="fa-brands fa-tiktok"></i>
-            </a>
-            <a href="https://twitter.com/usernamekamu" target="_blank" class="circle-btn" aria-label="Twitter">
-                <i class="fa-brands fa-x-twitter"></i>
-            </a>
-        </section>
+                <p id="selectedPreview" class="selected-preview"></p>
 
-        <!-- Link ke Website Testimonial -->
-        <footer class="testimonial-section">
-            <!-- Ganti link href dengan alamat web testimonial kamu -->
-            <a href="https://link-website-testimonial-kamu.com" target="_blank" class="testimonial-link">
-                Read Testimonial <i class="fa-solid fa-arrow-up-right-from-square"></i>
-            </a>
-        </footer>
+                <div class="modal-links">
+                    <a id="linkWA" href="http://wa.me/+6281128700428" target="_blank" class="modal-contact-btn">
+                        <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                    </a>
+                    <a id="linkTG" href="https://t.me/mogarl" target="_blank" class="modal-contact-btn">
+                        <i class="fa-brands fa-telegram"></i> Telegram
+                    </a>
+                    <a id="linkIG" href="https://www.instagram.com/northewitch" target="_blank" class="modal-contact-btn">
+                        <i class="fa-brands fa-instagram"></i> Instagram (Salin Format)
+                    </a>
+                    <a id="linkTW" href="https://x.com/takaraineii" target="_blank" class="modal-contact-btn">
+                        <i class="fa-brands fa-x-twitter"></i> X (Salin Format)
+                    </a>
+                </div>
 
-    </main>
+                <button id="closeModalBtn" class="modal-close-btn">Batal</button>
+            </div>
+        </div>
     </div>
 
-    <!-- Menghubungkan ke file JavaScript -->
+    <!-- Menghubungkan ke 1 file JavaScript -->
     <script src="script.js"></script>
 </body>
 </html>
