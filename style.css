@@ -249,9 +249,9 @@ body.lock-scroll {
    ========================================== */
 .container {
     width: 100%;
-    max-width: 440px;
+    max-width: 580px;
     margin: 0 auto;
-    padding: 38vh 24px 80px;
+    padding: 37vh 24px 80px;
     display: flex;
     flex-direction: column;
     align-items: center;
