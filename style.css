@@ -249,7 +249,7 @@ body.lock-scroll {
    ========================================== */
 .container {
     width: 100%;
-    max-width: 440px;
+    max-width: 500px;
     margin: 0 auto;
     padding: 37vh 24px 80px;
     display: flex;
@@ -266,7 +266,7 @@ body.lock-scroll {
 
 .brand-title {
     font-family: 'Cinzel Decorative', serif;
-    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-size: clamp(2.5rem, 5vw, 3.5rem);
     font-weight: 700;
     letter-spacing: 3px;
     text-transform: uppercase;
